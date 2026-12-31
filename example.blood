@@ -1,0 +1,14 @@
+namespace blood_docs_example
+
+/// Compiler-backed quickstart companion; site remains HTML.
+pub fn greet(name: str) -> str {
+    "Hello, $name!"
+}
+
+pub fn main() -> u8 {
+    if greet("Blood") == "Hello, Blood!" { 0 } else { 1 }
+}
+
+test "example contract" {
+    assert greet("Blood") == "Hello, Blood!"
+}
