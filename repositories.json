@@ -4,7 +4,7 @@
     "description": "Curated Blood programming language libraries and developer resources",
     "source": "validate.py",
     "verify": "python3 validate.py",
-    "limits": "Curated resource list, not a registry; local schema checks do not verify live external links.",
+    "limits": "Curated links, not an official package registry. Local schema checks do not verify external URLs.",
     "topics": [
       "blood-lang",
       "blood-programming-language",
@@ -12,15 +12,15 @@
       "developer-resources"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-awesome-blood-lang.html"
   },
   {
     "name": "blood-mcp",
-    "description": "MCP stdio greet example using upstream Blood MCP",
+    "description": "MCP stdio examples with greet and allowlisted file_read",
     "source": "main.blood",
-    "verify": "blood check && blood test && blood lint && blood build -o blood_mcp && python3 test_stdio.py ./blood_mcp",
-    "limits": "One greeting tool; not a replacement for upstream MCP or a production service.",
+    "verify": "blood pkg fetch && blood check --frozen && blood test --frozen && blood lint --frozen && blood build --frozen -o blood_mcp && python3 test_stdio.py ./blood_mcp",
+    "limits": "Not an OS sandbox. Reads only README.md and GUIDE.md from a trusted working directory; rejects symlinks and limits reads to 64 KiB. Hardlinks and a compromised working directory are outside its security boundary.",
     "topics": [
       "blood-lang",
       "blood-programming-language",
@@ -29,15 +29,15 @@
       "json-rpc"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-mcp.html"
   },
   {
     "name": "blood-sandbox",
-    "description": "Blood capability-path validation examples",
+    "description": "Blood lexical filesystem and DNS endpoint capability policy helpers",
     "source": "lib.blood",
-    "verify": "blood check && blood test && blood lint",
-    "limits": "String checks only; no symlink or kernel isolation. Use OS sandboxing for untrusted code.",
+    "verify": "blood check && blood test && blood lint && blood build",
+    "limits": "Application-level string checks only; not confinement, symlink resolution, DNS resolution or network enforcement. Use OS isolation and separately verify resolved IP addresses.",
     "topics": [
       "blood-lang",
       "blood-programming-language",
@@ -45,7 +45,7 @@
       "algebraic-effects"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-sandbox.html"
   },
   {
@@ -62,15 +62,15 @@
       "deterministic-replay"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-harness.html"
   },
   {
     "name": "blood-python",
-    "description": "Blood C ABI interoperability with Python ctypes",
+    "description": "Blood C ABI scalar examples and installable Python ctypes wrapper",
     "source": "lib.blood",
-    "verify": "blood build blood_python --emit cdylib --emit-header blood_python.h -o libblood_python.so && python3 -m unittest discover -v",
-    "limits": "One scalar addition API; Linux reference, no zero-copy arrays or published wheels.",
+    "verify": "blood check && blood test && blood lint && blood build blood_python --emit cdylib -o libblood_python.so && python3 -m unittest discover -v",
+    "limits": "Linux reference: i32 addition with widened result, f64 addition and UTF-8 byte length. Wrapper wheel requires a separately compiled native library. No PyPI release or zero-copy claim.",
     "topics": [
       "blood-lang",
       "blood-programming-language",
@@ -79,7 +79,7 @@
       "c-abi"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-python.html"
   },
   {
@@ -95,7 +95,7 @@
       "deterministic-replay"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-replay.html"
   },
   {
@@ -111,15 +111,15 @@
       "systems-programming"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-schema.html"
   },
   {
     "name": "blood-verify-ci",
-    "description": "Repository trust-file and local link evidence gate",
+    "description": "Repository evidence and recorded behavioral parity gate",
     "source": "verify.py",
     "verify": "python3 -m unittest discover -v",
-    "limits": "Local checks, not a security certification or search score.",
+    "limits": "Recorded tool-permission audit only, not static effect analysis or a cryptographic signature.",
     "topics": [
       "blood-lang",
       "blood-programming-language",
@@ -128,7 +128,7 @@
       "static-analysis"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-verify-ci.html"
   },
   {
@@ -144,7 +144,7 @@
       "sqlstate"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-pg.html"
   },
   {
@@ -160,7 +160,7 @@
       "valkey"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-redis.html"
   },
   {
@@ -176,15 +176,15 @@
       "wasi"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-wasm-edge.html"
   },
   {
     "name": "blood-benchmarks",
-    "description": "Reproducible cold-process benchmark with stdout parity",
+    "description": "Fixed-workload cold-process benchmark with stdout parity",
     "source": "bench.py",
-    "verify": "python3 -m unittest discover -v",
-    "limits": "Trusted commands only; timings include startup, not a comparative language result.",
+    "verify": "blood check && blood test && blood lint && python3 compare_languages.py --runs 15",
+    "limits": "Trusted commands only; includes process launch. Measurements are machine- and workload-specific; four-language CI results recorded; general language performance is not inferred.",
     "topics": [
       "blood-lang",
       "blood-programming-language",
@@ -192,7 +192,7 @@
       "performance"
     ],
     "existing": true,
-    "status": "local-candidate",
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-benchmarks.html"
   },
   {
@@ -208,8 +208,8 @@
       "language-server",
       "syntax-highlighting"
     ],
-    "existing": false,
-    "status": "local-candidate",
+    "existing": true,
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-vscode.html"
   },
   {
@@ -225,8 +225,8 @@
       "python",
       "developer-tools"
     ],
-    "existing": false,
-    "status": "local-candidate",
+    "existing": true,
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-migrate.html"
   },
   {
@@ -242,24 +242,24 @@
       "playground",
       "developer-tools"
     ],
-    "existing": false,
-    "status": "local-candidate",
+    "existing": true,
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-playground.html"
   },
   {
     "name": "setup-blood",
-    "description": "Pinned Linux x86-64 Blood toolchain installation action",
+    "description": "Checksum-pinned Linux x86-64 Blood 0.0.28 composite action",
     "source": "setup.sh",
     "verify": "sh -n setup.sh",
-    "limits": "Compiler archive digest pinned; GitHub-hosted action run pending; Windows/macOS unsupported by this action.",
+    "limits": "Linux x86-64 only. Requires the toolchain prerequisites and online access or a trusted local archive.",
     "topics": [
       "blood-lang",
       "blood-programming-language",
       "github-actions",
       "ci-cd"
     ],
-    "existing": false,
-    "status": "local-candidate",
+    "existing": true,
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-setup-blood.html"
   },
   {
@@ -274,8 +274,8 @@
       "documentation",
       "github-pages"
     ],
-    "existing": false,
-    "status": "local-candidate",
+    "existing": true,
+    "status": "experimental",
     "website": "https://blood-programming-language.github.io/libraries-blood-programming-language.github.io.html"
   }
 ]
