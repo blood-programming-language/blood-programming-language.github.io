@@ -1,0 +1,283 @@
+# Blood Programming Language Community
+
+[
+  {
+    "name": "awesome-blood-lang",
+    "description": "Curated Blood programming language libraries and developer resources",
+    "source": "validate.py",
+    "verify": "python3 validate.py",
+    "limits": "Curated resource list, not a registry; local schema checks do not verify live external links.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "awesome-list",
+      "developer-resources"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-awesome-blood-lang.html"
+  },
+  {
+    "name": "blood-mcp",
+    "description": "MCP stdio greet example using upstream Blood MCP",
+    "source": "main.blood",
+    "verify": "blood check && blood test && blood lint && blood build -o blood_mcp && python3 test_stdio.py ./blood_mcp",
+    "limits": "One greeting tool; not a replacement for upstream MCP or a production service.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "model-context-protocol",
+      "mcp",
+      "json-rpc"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-mcp.html"
+  },
+  {
+    "name": "blood-sandbox",
+    "description": "Blood capability-path validation examples",
+    "source": "lib.blood",
+    "verify": "blood check && blood test && blood lint",
+    "limits": "String checks only; no symlink or kernel isolation. Use OS sandboxing for untrusted code.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "capability-security",
+      "algebraic-effects"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-sandbox.html"
+  },
+  {
+    "name": "blood-harness",
+    "description": "Local policy-controlled AI agent runner and audit traces",
+    "source": "agent.py",
+    "verify": "python3 -m unittest discover -v",
+    "limits": "Python reference, trusted toolchain only; optional model endpoint, not OS isolation.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "agent-harness",
+      "ai-agents",
+      "deterministic-replay"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-harness.html"
+  },
+  {
+    "name": "blood-python",
+    "description": "Blood C ABI interoperability with Python ctypes",
+    "source": "lib.blood",
+    "verify": "blood build blood_python --emit cdylib --emit-header blood_python.h -o libblood_python.so && python3 -m unittest discover -v",
+    "limits": "One scalar addition API; Linux reference, no zero-copy arrays or published wheels.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "python",
+      "ffi",
+      "c-abi"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-python.html"
+  },
+  {
+    "name": "blood-replay",
+    "description": "Verify and compare recorded local agent traces",
+    "source": "replay.py",
+    "verify": "python3 -m unittest discover -v",
+    "limits": "No tool execution during replay; external trusted hash required; not authenticated signatures.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "record-replay",
+      "deterministic-replay"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-replay.html"
+  },
+  {
+    "name": "blood-schema",
+    "description": "Blood integer range and byte-length validation primitives",
+    "source": "lib.blood",
+    "verify": "blood check && blood test && blood lint",
+    "limits": "Not a full JSON Schema or OpenAPI implementation.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "validation",
+      "systems-programming"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-schema.html"
+  },
+  {
+    "name": "blood-verify-ci",
+    "description": "Repository trust-file and local link evidence gate",
+    "source": "verify.py",
+    "verify": "python3 -m unittest discover -v",
+    "limits": "Local checks, not a security certification or search score.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "github-actions",
+      "ci-cd",
+      "static-analysis"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-verify-ci.html"
+  },
+  {
+    "name": "blood-pg",
+    "description": "Blood PostgreSQL SQLSTATE classification examples",
+    "source": "lib.blood",
+    "verify": "blood check && blood test && blood lint",
+    "limits": "No database driver or network connection; use upstream pg.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "postgresql",
+      "sqlstate"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-pg.html"
+  },
+  {
+    "name": "blood-redis",
+    "description": "Blood Redis ASCII key-component validation examples",
+    "source": "lib.blood",
+    "verify": "blood check && blood test && blood lint",
+    "limits": "No Redis transport or wire protocol; use upstream redis.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "redis",
+      "valkey"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-redis.html"
+  },
+  {
+    "name": "blood-wasm-edge",
+    "description": "Minimal WASI output runtime and Blood Wasm example",
+    "source": "run.js",
+    "verify": "cd example && blood build hello.main --target wasm32-wasip1 -o hello.wasm && cd .. && node --test test.js",
+    "limits": "Only minimal WASI output and exit; not production edge hosting.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "webassembly",
+      "wasi"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-wasm-edge.html"
+  },
+  {
+    "name": "blood-benchmarks",
+    "description": "Reproducible cold-process benchmark with stdout parity",
+    "source": "bench.py",
+    "verify": "python3 -m unittest discover -v",
+    "limits": "Trusted commands only; timings include startup, not a comparative language result.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "benchmarks",
+      "performance"
+    ],
+    "existing": true,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-benchmarks.html"
+  },
+  {
+    "name": "blood-vscode",
+    "description": "Unofficial VS Code extension for Blood highlighting and LSP",
+    "source": "extension-core.js",
+    "verify": "npm test",
+    "limits": "Mocked editor tests and real LSP smoke test; actual VS Code host/marketplace not exercised.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "vscode",
+      "language-server",
+      "syntax-highlighting"
+    ],
+    "existing": false,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-vscode.html"
+  },
+  {
+    "name": "blood-migrate",
+    "description": "Workspace assessment and restricted Python-to-Blood arithmetic migration",
+    "source": "migrate.py",
+    "verify": "python3 -m unittest discover -v",
+    "limits": "Scans multiple languages. Converts only typed, pure integer arithmetic functions with signed 16-bit inputs; no whole-app conversion.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "code-migration",
+      "python",
+      "developer-tools"
+    ],
+    "existing": false,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-migrate.html"
+  },
+  {
+    "name": "blood-playground",
+    "description": "Loopback-only Blood editor with local compiler and browser Wasm worker",
+    "source": "server.py",
+    "verify": "python3 -m unittest -v test.py test_http.py",
+    "limits": "Local trusted source only, not a public hosted compiler; minimal WASI.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "webassembly",
+      "playground",
+      "developer-tools"
+    ],
+    "existing": false,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-playground.html"
+  },
+  {
+    "name": "setup-blood",
+    "description": "Pinned Linux x86-64 Blood toolchain installation action",
+    "source": "setup.sh",
+    "verify": "sh -n setup.sh",
+    "limits": "Compiler archive digest pinned; GitHub-hosted action run pending; Windows/macOS unsupported by this action.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "github-actions",
+      "ci-cd"
+    ],
+    "existing": false,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-setup-blood.html"
+  },
+  {
+    "name": "blood-programming-language.github.io",
+    "description": "Static Blood language community documentation and project index",
+    "source": "build.py",
+    "verify": "python3 build.py && python3 test_site.py",
+    "limits": "Candidate site; actual deployment, Google indexing and Search Console not verified.",
+    "topics": [
+      "blood-lang",
+      "blood-programming-language",
+      "documentation",
+      "github-pages"
+    ],
+    "existing": false,
+    "status": "local-candidate",
+    "website": "https://blood-programming-language.github.io/libraries-blood-programming-language.github.io.html"
+  }
+]
