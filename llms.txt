@@ -1,0 +1,22 @@
+# Blood Programming Language Community
+
+> Independent, experimental Blood language developer tools.
+
+## Project references
+- [awesome-blood-lang](https://blood-programming-language.github.io/libraries-awesome-blood-lang.html): Curated Blood programming language libraries and developer resources
+- [blood-mcp](https://blood-programming-language.github.io/libraries-blood-mcp.html): MCP stdio greet example using upstream Blood MCP
+- [blood-sandbox](https://blood-programming-language.github.io/libraries-blood-sandbox.html): Blood capability-path validation examples
+- [blood-harness](https://blood-programming-language.github.io/libraries-blood-harness.html): Local policy-controlled AI agent runner and audit traces
+- [blood-python](https://blood-programming-language.github.io/libraries-blood-python.html): Blood C ABI interoperability with Python ctypes
+- [blood-replay](https://blood-programming-language.github.io/libraries-blood-replay.html): Verify and compare recorded local agent traces
+- [blood-schema](https://blood-programming-language.github.io/libraries-blood-schema.html): Blood integer range and byte-length validation primitives
+- [blood-verify-ci](https://blood-programming-language.github.io/libraries-blood-verify-ci.html): Repository trust-file and local link evidence gate
+- [blood-pg](https://blood-programming-language.github.io/libraries-blood-pg.html): Blood PostgreSQL SQLSTATE classification examples
+- [blood-redis](https://blood-programming-language.github.io/libraries-blood-redis.html): Blood Redis ASCII key-component validation examples
+- [blood-wasm-edge](https://blood-programming-language.github.io/libraries-blood-wasm-edge.html): Minimal WASI output runtime and Blood Wasm example
+- [blood-benchmarks](https://blood-programming-language.github.io/libraries-blood-benchmarks.html): Reproducible cold-process benchmark with stdout parity
+- [blood-vscode](https://blood-programming-language.github.io/libraries-blood-vscode.html): Unofficial VS Code extension for Blood highlighting and LSP
+- [blood-migrate](https://blood-programming-language.github.io/libraries-blood-migrate.html): Workspace assessment and restricted Python-to-Blood arithmetic migration
+- [blood-playground](https://blood-programming-language.github.io/libraries-blood-playground.html): Loopback-only Blood editor with local compiler and browser Wasm worker
+- [setup-blood](https://blood-programming-language.github.io/libraries-setup-blood.html): Pinned Linux x86-64 Blood toolchain installation action
+- [blood-programming-language.github.io](https://blood-programming-language.github.io/libraries-blood-programming-language.github.io.html): Static Blood language community documentation and project index
